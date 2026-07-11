@@ -722,7 +722,7 @@
       var err = document.createElement('p');
       err.id = 'form-error';
       err.style.cssText = 'color:#ef5350;font-size:14px;margin-top:10px;';
-      err.textContent = 'Something went wrong. Please try again.';
+      err.textContent = (e && e.message) || 'Something went wrong. Please try again.';
       document.getElementById('email-form-wrap').insertAdjacentElement('afterend', err);
       btn.disabled = false;
       btn.textContent = 'Notify Me';
