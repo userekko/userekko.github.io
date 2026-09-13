@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rekko — The macro tracker that thinks</title>
-  <meta name="description" content="AI-powered macro tracking with adaptive targets and personalized coaching. Coming soon to iOS and Android.">
+  <meta name="description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
   <meta property="og:title" content="Rekko — The macro tracker that thinks">
-  <meta property="og:description" content="AI-powered macro tracking with adaptive targets and personalized coaching. Coming soon to iOS and Android.">
-  <meta property="og:image" content="screenshots/home.png.jpg">
+  <meta property="og:description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
+  <meta property="og:image" content="screenshots/01-dashboard.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rekko — The macro tracker that thinks">
-  <meta name="twitter:description" content="AI-powered macro tracking with adaptive targets and personalized coaching. Coming soon to iOS and Android.">
+  <meta name="twitter:description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2300897B'/%3E%3Ctext x='16' y='22.5' font-family='Arial%2Csans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +43,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
     /* ── NAVIGATION ────────────────────────────────────── */
@@ -71,6 +72,7 @@
       font-weight: 700;
       color: var(--teal);
       letter-spacing: -0.5px;
+      text-decoration: none;
     }
 
     .nav-right {
@@ -87,7 +89,10 @@
       transition: color 0.18s ease;
     }
 
-    .nav-link:hover { color: var(--teal); }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--teal);
+    }
 
     .nav-badge {
       background: rgba(0, 137, 123, 0.12);
@@ -97,6 +102,7 @@
       padding: 6px 16px;
       font-size: 13px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     /* ── HERO ──────────────────────────────────────────── */
@@ -157,6 +163,10 @@
     }
 
     .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
       opacity: 0;
       transform: translateY(22px);
       animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
@@ -182,6 +192,25 @@
       background: #00796B;
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(0, 137, 123, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease;
+      letter-spacing: -0.2px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
     .hero-phone {
@@ -301,9 +330,10 @@
 
     .screenshots-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-auto-flow: column;
+      grid-auto-columns: 160px;
       gap: 20px;
-      min-width: 860px;
+      width: max-content;
     }
 
     .screenshot-item {
@@ -342,9 +372,58 @@
       color: var(--teal);
       letter-spacing: 0.6px;
       text-transform: uppercase;
+      text-align: center;
     }
 
-    /* ── COMING SOON ───────────────────────────────────── */
+    /* ── FOUNDER SECTION ───────────────────────────────── */
+    .founder {
+      padding: 80px 32px;
+    }
+
+    .founder-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .founder-badge {
+      display: inline-block;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .founder-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .founder-body {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 16px;
+      text-align: left;
+    }
+
+    .founder-body:last-child { margin-bottom: 0; }
+
+    .founder-body a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .founder-body a:hover { text-decoration: underline; }
+
+    /* ── COMING SOON / DOWNLOAD CTA ────────────────────── */
     .coming-soon {
       padding: 80px 32px;
       background: linear-gradient(135deg, #00897B 0%, #006B5E 100%);
@@ -365,61 +444,26 @@
       margin-bottom: 36px;
     }
 
-    .email-form {
-      display: flex;
-      gap: 12px;
-      max-width: 480px;
-      margin: 0 auto 32px;
-    }
-
-    .email-input {
-      flex: 1;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: none;
-      font-size: 15px;
-      font-family: inherit;
-      background: white;
-      color: #121212;
-      outline: none;
-      transition: box-shadow 0.18s ease;
-    }
-
-    .email-input::placeholder { color: #9E9E9E; }
-
-    .email-input:focus {
-      box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.3);
-    }
-
-    .email-input.error {
-      box-shadow: 0 0 0 2px #ef5350;
-    }
-
-    .btn-notify {
-      padding: 14px 26px;
-      border-radius: 10px;
-      border: none;
+    .cta-download {
+      display: inline-block;
       background: white;
       color: var(--teal);
-      font-size: 15px;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 40px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       font-family: inherit;
-      white-space: nowrap;
+      letter-spacing: -0.2px;
       transition: opacity 0.18s ease, transform 0.18s ease;
+      margin-bottom: 32px;
     }
 
-    .btn-notify:hover {
+    .cta-download:hover {
       opacity: 0.92;
       transform: translateY(-1px);
-    }
-
-    .thanks-msg {
-      display: none;
-      font-size: 20px;
-      color: white;
-      font-weight: 600;
-      margin-bottom: 32px;
     }
 
     .store-pills {
@@ -439,6 +483,12 @@
       font-weight: 500;
       background: transparent;
       letter-spacing: -0.1px;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    a.store-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     /* ── FOOTER ────────────────────────────────────────── */
@@ -508,6 +558,7 @@
       .hero-phone { order: 1; }
 
       .hero-badges { justify-content: center; }
+      .hero-cta { justify-content: center; }
 
       .hero-sub {
         margin-left: auto;
@@ -526,13 +577,20 @@
         padding: 48px 20px;
       }
 
-      .coming-soon {
+      .founder {
         padding: 48px 20px;
       }
 
-      .email-form {
-        flex-direction: column;
-        max-width: 360px;
+      .founder-inner {
+        padding: 32px 24px;
+      }
+
+      .founder-body {
+        text-align: left;
+      }
+
+      .coming-soon {
+        padding: 48px 20px;
       }
 
       footer { padding: 36px 20px; }
@@ -544,16 +602,22 @@
 
       .footer-links { justify-content: center; }
     }
+
+    @media (max-width: 420px) {
+      .nav-badge { display: none; }
+    }
   </style>
 </head>
 <body>
 
 <!-- ── NAVIGATION ──────────────────────────────────────── -->
 <nav id="navbar">
-  <span class="nav-wordmark">Rekko</span>
+  <a href="index.html" class="nav-wordmark">Rekko</a>
   <div class="nav-right">
+    <a href="pricing.html" class="nav-link">Pricing</a>
+    <a href="compare-myfitnesspal.html" class="nav-link">Compare</a>
     <a href="contact.html" class="nav-link">Contact</a>
-    <span class="nav-badge">Coming Soon</span>
+    <span class="nav-badge">🍎 Live on iOS</span>
   </div>
 </nav>
 
@@ -561,18 +625,19 @@
 <section class="hero">
   <div class="hero-content">
     <h1 class="hero-headline">The macro tracker<br>that thinks</h1>
-    <p class="hero-sub">AI-powered food logging, adaptive macro targets, and personalized coaching — built for people who take their nutrition seriously.</p>
+    <p class="hero-sub">AI-powered food logging, adaptive macro targets, and a real AI coach — built for people who take their nutrition seriously.</p>
     <div class="hero-badges">
-      <span class="badge-pill">📱 iOS</span>
-      <span class="badge-pill">🤖 Android</span>
+      <span class="badge-pill">⭐ Live on the App Store</span>
+      <span class="badge-pill">🤖 Coming to Google Play</span>
     </div>
     <div class="hero-cta">
-      <button class="btn-primary" onclick="document.getElementById('notify').scrollIntoView({behavior:'smooth'})">Coming Soon</button>
+      <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="btn-primary" target="_blank" rel="noopener">Download on the App Store</a>
+      <a href="pricing.html" class="btn-secondary">See pricing</a>
     </div>
   </div>
   <div class="hero-phone">
     <div class="phone-frame-large">
-      <img src="screenshots/home.png.jpg" alt="Rekko app — home screen">
+      <img src="screenshots/01-dashboard.jpg" alt="Rekko app — home dashboard showing calories, macros, and logged meals">
     </div>
   </div>
 </section>
@@ -582,19 +647,34 @@
   <p class="section-label">Why Rekko</p>
   <div class="features-grid">
     <div class="feature-card">
-      <span class="feature-icon">🤖</span>
-      <h3 class="feature-title">Log food in seconds</h3>
-      <p class="feature-body">Chat naturally, scan barcodes, or speak your meal. Rekko's AI figures out the rest — no manual searching required.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🧠</span>
+      <span class="feature-icon">🎯</span>
       <h3 class="feature-title">Targets that adjust to you</h3>
-      <p class="feature-body">Rekko analyzes your weight trend weekly and fine-tunes your macro targets automatically. Science-backed, transparent, always in your control.</p>
+      <p class="feature-body">Rekko tracks your real weight trend and automatically fine-tunes your calorie and macro targets — no manual recalculating every few weeks.</p>
     </div>
     <div class="feature-card">
       <span class="feature-icon">💬</span>
-      <h3 class="feature-title">Your personal nutrition coach</h3>
-      <p class="feature-body">Ask anything about your nutrition, get personalized insights based on your actual data, and stay on track with a coach that knows your goals.</p>
+      <h3 class="feature-title">An AI coach with real charts</h3>
+      <p class="feature-body">Ask anything about your nutrition and get personalized insights — plus on-demand charts pulled straight from your own logged data.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📸</span>
+      <h3 class="feature-title">Honest, flexible food logging</h3>
+      <p class="feature-body">Snap a photo, scan a barcode, or just describe your meal in plain language. Rekko shows its confidence level and source on every estimate — no fake precision.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📈</span>
+      <h3 class="feature-title">Smoothed trends, not noise</h3>
+      <p class="feature-body">A smoothed weight trend and TDEE graph filter out day-to-day water-weight swings so you can see what's actually happening with your body.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⌚</span>
+      <h3 class="feature-title">Wearable-informed insights</h3>
+      <p class="feature-body">Connect Apple Watch, Oura, or WHOOP. Recovery, sleep, and HRV data inform your coach's insights — they never silently change your targets.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔍</span>
+      <h3 class="feature-title">Real database + barcode scan</h3>
+      <p class="feature-body">Search a real food database or scan a barcode when you want fast, precise logging without the AI guesswork.</p>
     </div>
   </div>
 </section>
@@ -608,55 +688,76 @@
       <div class="screenshots-grid">
         <div class="screenshot-item">
           <div class="phone-frame-small">
-            <img src="screenshots/home.png.jpg" alt="Home screen">
+            <img src="screenshots/01-dashboard.jpg" alt="Home dashboard with calories, macros, and logged meals" loading="lazy">
           </div>
-          <span class="screenshot-label">Home</span>
+          <span class="screenshot-label">Dashboard</span>
         </div>
         <div class="screenshot-item">
           <div class="phone-frame-small">
-            <img src="screenshots/insights.png.jpg" alt="Insights screen">
+            <img src="screenshots/02-ai-coach.jpg" alt="AI coach chat with an on-demand weight trend chart" loading="lazy">
           </div>
-          <span class="screenshot-label">Insights</span>
+          <span class="screenshot-label">AI Coach</span>
         </div>
         <div class="screenshot-item">
           <div class="phone-frame-small">
-            <img src="screenshots/progress.png.jpg" alt="Progress screen">
+            <img src="screenshots/03-weight-trend.jpg" alt="Smoothed weight trend graph with goal progress" loading="lazy">
           </div>
-          <span class="screenshot-label">Progress</span>
+          <span class="screenshot-label">Weight Trend</span>
         </div>
         <div class="screenshot-item">
           <div class="phone-frame-small">
-            <img src="screenshots/coach.png.jpg" alt="Coach screen">
+            <img src="screenshots/04-ai-food-logging.jpg" alt="AI food logger estimating macros from a photo with a confidence note" loading="lazy">
           </div>
-          <span class="screenshot-label">Coach</span>
+          <span class="screenshot-label">AI Food Log</span>
         </div>
         <div class="screenshot-item">
           <div class="phone-frame-small">
-            <img src="screenshots/plan.png.jpg" alt="Plan screen">
+            <img src="screenshots/05-tdee-trend.jpg" alt="Estimated TDEE trend graph over time" loading="lazy">
           </div>
-          <span class="screenshot-label">Plan</span>
+          <span class="screenshot-label">TDEE Trend</span>
+        </div>
+        <div class="screenshot-item">
+          <div class="phone-frame-small">
+            <img src="screenshots/06-wearable-insights.jpg" alt="Wearable data screen showing recovery, sleep, steps, and HRV" loading="lazy">
+          </div>
+          <span class="screenshot-label">Wearables</span>
+        </div>
+        <div class="screenshot-item">
+          <div class="phone-frame-small">
+            <img src="screenshots/07-energy-balance.jpg" alt="Energy balance screen showing intake versus estimated TDEE" loading="lazy">
+          </div>
+          <span class="screenshot-label">Energy Balance</span>
+        </div>
+        <div class="screenshot-item">
+          <div class="phone-frame-small">
+            <img src="screenshots/08-personal-records.jpg" alt="Personal records screen with streaks and weight milestones" loading="lazy">
+          </div>
+          <span class="screenshot-label">Milestones</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── COMING SOON ──────────────────────────────────────── -->
-<section class="coming-soon" id="notify">
-  <h2 class="coming-soon-headline">Rekko is coming soon</h2>
-  <p class="coming-soon-sub">Be the first to know when we launch on iOS and Android.</p>
-
-  <div id="email-form-wrap">
-    <div class="email-form">
-      <input type="email" class="email-input" id="email-input" placeholder="your@email.com" autocomplete="email">
-      <button class="btn-notify" id="notify-btn">Notify Me</button>
-    </div>
+<!-- ── BUILT BY ONE PERSON ───────────────────────────────── -->
+<section class="founder" id="built-by-one-person">
+  <div class="founder-inner">
+    <span class="founder-badge">👋</span>
+    <h2 class="founder-title">Built by one person, for you</h2>
+    <p class="founder-body">Rekko isn't a venture-backed startup with a growth team — it's one developer who uses this app every single day and wants it to be genuinely good. That means I'm actually reachable: if something's broken, missing, or could just be better, tell me on the <a href="contact.html">Contact page</a> and you'll hear back from the person who builds it, not a support script.</p>
+    <p class="founder-body">It also means I'm working with a small, solo budget — so I have to be deliberate about what gets built next. As Rekko grows and becomes profitable, that profit goes back into the app: better wearable integration, smarter AI food logging, and the other features on the roadmap — not out to investors, because there aren't any. Every subscription directly funds what gets built next.</p>
   </div>
+</section>
 
-  <p class="thanks-msg" id="thanks-msg">✓ Thanks! We'll be in touch.</p>
+<!-- ── DOWNLOAD CTA ──────────────────────────────────────── -->
+<section class="coming-soon" id="download">
+  <h2 class="coming-soon-headline">Ready to see your real progress?</h2>
+  <p class="coming-soon-sub">Download Rekko and start your 14-day free trial today.</p>
+
+  <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="cta-download" target="_blank" rel="noopener">Download on the App Store</a>
 
   <div class="store-pills">
-    <span class="store-pill">🍎 App Store — Coming Soon</span>
+    <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="store-pill" target="_blank" rel="noopener">🍎 App Store — Live Now</a>
     <span class="store-pill">🤖 Google Play — Coming Soon</span>
   </div>
 </section>
@@ -670,8 +771,8 @@
     </div>
     <div class="footer-center">Rekko LLC · Houston, TX</div>
     <nav class="footer-links" aria-label="Footer navigation">
-      <a href="https://userekko.github.io/rekko-legal/privacy.html">Privacy Policy</a>
-      <a href="https://userekko.github.io/rekko-legal/terms.html">Terms</a>
+      <a href="https://userekko.com/rekko-legal/privacy.html">Privacy Policy</a>
+      <a href="https://userekko.com/rekko-legal/terms.html">Terms</a>
       <a href="delete-account.html">Delete Account</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -684,56 +785,6 @@
   window.addEventListener('scroll', function () {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
-
-  // Email notify form
-  async function handleNotify() {
-    var input = document.getElementById('email-input');
-    var val = input.value.trim();
-    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      input.classList.add('error');
-      setTimeout(function () { input.classList.remove('error'); }, 1600);
-      input.focus();
-      return;
-    }
-
-    var btn = document.getElementById('notify-btn');
-    var existing = document.getElementById('form-error');
-    if (existing) existing.remove();
-
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
-
-    try {
-      var res = await fetch('https://bvsxuhyotpwhcapgnwyp.supabase.co/functions/v1/waitlist-signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': 'sb_publishable_g0f1yP_Ti7jzSbFkii5Zag_k7q5qIJA'
-        },
-        body: JSON.stringify({ email: val }),
-      });
-      var data = await res.json();
-      if (res.ok && data.success) {
-        document.getElementById('email-form-wrap').style.display = 'none';
-        document.getElementById('thanks-msg').style.display = 'block';
-      } else {
-        throw new Error(data.error || 'Request failed');
-      }
-    } catch (e) {
-      var err = document.createElement('p');
-      err.id = 'form-error';
-      err.style.cssText = 'color:#ef5350;font-size:14px;margin-top:10px;';
-      err.textContent = (e && e.message) || 'Something went wrong. Please try again.';
-      document.getElementById('email-form-wrap').insertAdjacentElement('afterend', err);
-      btn.disabled = false;
-      btn.textContent = 'Notify Me';
-    }
-  }
-
-  document.getElementById('notify-btn').addEventListener('click', handleNotify);
-  document.getElementById('email-input').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') handleNotify();
-  });
 </script>
 
 </body>
