@@ -3,789 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rekko — The macro tracker that thinks</title>
-  <meta name="description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
-  <meta property="og:title" content="Rekko — The macro tracker that thinks">
-  <meta property="og:description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
-  <meta property="og:image" content="screenshots/01-dashboard.jpg">
+  <title>Rekko | Macro tracker for iPhone and Android</title>
+  <meta name="description" content="Log meals by text, photo, voice, or barcode. Weekly check-ins suggest new macro targets with the reason, and nothing changes until you approve it. 14-day free trial.">
+  <link rel="canonical" href="https://userekko.com/">
+  <meta property="og:site_name" content="Rekko">
+  <meta property="og:title" content="Rekko | Macro tracker for iPhone and Android">
+  <meta property="og:description" content="Log meals by text, photo, voice, or barcode. Weekly check-ins suggest new macro targets with the reason, and nothing changes until you approve it. 14-day free trial.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://userekko.com/">
+  <meta property="og:image" content="https://userekko.com/screenshots/01-dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rekko — The macro tracker that thinks">
-  <meta name="twitter:description" content="AI-powered macro tracking with adaptive targets, a real AI coach, and honest food logging. Live now on the App Store.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2300897B'/%3E%3Ctext x='16' y='22.5' font-family='Arial%2Csans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:title" content="Rekko | Macro tracker for iPhone and Android">
+  <meta name="twitter:description" content="Log meals by text, photo, voice, or barcode. Weekly check-ins suggest new macro targets with the reason, and nothing changes until you approve it. 14-day free trial.">
+  <meta name="twitter:image" content="https://userekko.com/screenshots/01-dashboard.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232BB5A3'/%3E%3Ctext x='16' y='22.5' font-family='Arial%2Csans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='%2306201C'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #121212;
-      --surface: #1E1E1E;
-      --border: #2A2A2A;
-      --teal: #00897B;
-      --teal-dark: #006B5E;
-      --text: #FFFFFF;
-      --text-muted: #9E9E9E;
-      --text-dim: #616161;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    /* ── NAVIGATION ────────────────────────────────────── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 0 32px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.25s ease, border-color 0.25s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    nav.scrolled {
-      background: rgba(18, 18, 18, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom-color: var(--border);
-    }
-
-    .nav-wordmark {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--teal);
-      letter-spacing: -0.5px;
-      text-decoration: none;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-link {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--teal);
-    }
-
-    .nav-badge {
-      background: rgba(0, 137, 123, 0.12);
-      color: var(--teal);
-      border: 1px solid rgba(0, 137, 123, 0.28);
-      border-radius: 20px;
-      padding: 6px 16px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    /* ── HERO ──────────────────────────────────────────── */
-    .hero {
-      padding: 80px 32px;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 72px;
-    }
-
-    .hero-content { flex: 1; min-width: 0; }
-
-    .hero-headline {
-      font-size: clamp(40px, 5.5vw, 68px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -2.5px;
-      margin-bottom: 22px;
-      opacity: 0;
-      transform: translateY(22px);
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-    }
-
-    .hero-sub {
-      font-size: clamp(16px, 1.8vw, 19px);
-      color: var(--text-muted);
-      line-height: 1.65;
-      max-width: 460px;
-      margin-bottom: 32px;
-      opacity: 0;
-      transform: translateY(22px);
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
-    }
-
-    .hero-badges {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      opacity: 0;
-      transform: translateY(22px);
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 8px 18px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .hero-cta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      opacity: 0;
-      transform: translateY(22px);
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--teal);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 15px 36px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      font-family: inherit;
-      letter-spacing: -0.2px;
-    }
-
-    .btn-primary:hover {
-      background: #00796B;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 137, 123, 0.35);
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      background: transparent;
-      color: var(--text-muted);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 28px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.18s ease, color 0.18s ease;
-      letter-spacing: -0.2px;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .hero-phone {
-      flex-shrink: 0;
-      opacity: 0;
-      transform: translateY(22px);
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
-    }
-
-    .phone-frame-large {
-      width: 240px;
-      aspect-ratio: 9 / 19.5;
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      overflow: hidden;
-      background: var(--surface);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.04),
-        0 24px 64px rgba(0, 0, 0, 0.7),
-        0 8px 24px rgba(0, 137, 123, 0.08);
-    }
-
-    .phone-frame-large img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── FEATURES ──────────────────────────────────────── */
-    .features {
-      padding: 80px 32px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      color: var(--teal);
-      text-transform: uppercase;
-      margin-bottom: 48px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
-    }
-
-    .feature-card:hover {
-      border-color: var(--teal);
-      box-shadow: 0 0 28px rgba(0, 137, 123, 0.14), 0 4px 16px rgba(0, 0, 0, 0.3);
-      transform: translateY(-3px);
-    }
-
-    .feature-icon {
-      font-size: 32px;
-      margin-bottom: 18px;
-      display: block;
-    }
-
-    .feature-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
-      letter-spacing: -0.3px;
-    }
-
-    .feature-body {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    /* ── SCREENSHOTS ───────────────────────────────────── */
-    .screenshots {
-      padding: 80px 32px;
-      background: #0D0D0D;
-    }
-
-    .screenshots-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-headline {
-      font-size: clamp(26px, 3vw, 40px);
-      font-weight: 800;
-      letter-spacing: -1.2px;
-      margin-bottom: 48px;
-      color: var(--text);
-    }
-
-    .screenshots-scroll-wrapper {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 8px;
-    }
-
-    .screenshots-scroll-wrapper::-webkit-scrollbar { display: none; }
-
-    .screenshots-grid {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 160px;
-      gap: 20px;
-      width: max-content;
-    }
-
-    .screenshot-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .phone-frame-small {
-      width: 160px;
-      aspect-ratio: 9 / 19.5;
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      background: var(--surface);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .phone-frame-small:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 137, 123, 0.1);
-    }
-
-    .phone-frame-small img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .screenshot-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--teal);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    /* ── FOUNDER SECTION ───────────────────────────────── */
-    .founder {
-      padding: 80px 32px;
-    }
-
-    .founder-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 48px;
-      text-align: center;
-    }
-
-    .founder-badge {
-      display: inline-block;
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    .founder-title {
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-
-    .founder-body {
-      font-size: 16px;
-      color: var(--text-muted);
-      line-height: 1.8;
-      max-width: 600px;
-      margin: 0 auto 16px;
-      text-align: left;
-    }
-
-    .founder-body:last-child { margin-bottom: 0; }
-
-    .founder-body a {
-      color: var(--teal);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .founder-body a:hover { text-decoration: underline; }
-
-    /* ── COMING SOON / DOWNLOAD CTA ────────────────────── */
-    .coming-soon {
-      padding: 80px 32px;
-      background: linear-gradient(135deg, #00897B 0%, #006B5E 100%);
-      text-align: center;
-    }
-
-    .coming-soon-headline {
-      font-size: clamp(28px, 4vw, 36px);
-      font-weight: 700;
-      color: white;
-      margin-bottom: 12px;
-      letter-spacing: -0.8px;
-    }
-
-    .coming-soon-sub {
-      font-size: 17px;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 36px;
-    }
-
-    .cta-download {
-      display: inline-block;
-      background: white;
-      color: var(--teal);
-      border: none;
-      border-radius: 12px;
-      padding: 16px 40px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      font-family: inherit;
-      letter-spacing: -0.2px;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      margin-bottom: 32px;
-    }
-
-    .cta-download:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .store-pills {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .store-pill {
-      display: inline-block;
-      padding: 10px 22px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      border-radius: 24px;
-      color: white;
-      font-size: 14px;
-      font-weight: 500;
-      background: transparent;
-      letter-spacing: -0.1px;
-      text-decoration: none;
-      transition: background 0.18s ease;
-    }
-
-    a.store-pill:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* ── FOOTER ────────────────────────────────────────── */
-    footer {
-      background: #0A0A0A;
-      border-top: 1px solid var(--teal);
-      padding: 40px 32px;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .footer-wordmark {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--teal);
-      display: block;
-      margin-bottom: 6px;
-      letter-spacing: -0.4px;
-    }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    .footer-center {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      justify-content: flex-end;
-    }
-
-    .footer-links a {
-      font-size: 13px;
-      color: var(--text-dim);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .footer-links a:hover { color: var(--teal); }
-
-    /* ── RESPONSIVE ────────────────────────────────────── */
-    @media (max-width: 880px) {
-      nav { padding: 0 20px; }
-
-      .hero {
-        flex-direction: column-reverse;
-        padding: 48px 20px;
-        gap: 36px;
-        text-align: center;
-      }
-
-      .hero-content { order: 2; }
-      .hero-phone { order: 1; }
-
-      .hero-badges { justify-content: center; }
-      .hero-cta { justify-content: center; }
-
-      .hero-sub {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .features {
-        padding: 48px 20px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .screenshots {
-        padding: 48px 20px;
-      }
-
-      .founder {
-        padding: 48px 20px;
-      }
-
-      .founder-inner {
-        padding: 32px 24px;
-      }
-
-      .founder-body {
-        text-align: left;
-      }
-
-      .coming-soon {
-        padding: 48px 20px;
-      }
-
-      footer { padding: 36px 20px; }
-
-      .footer-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .footer-links { justify-content: center; }
-    }
-
-    @media (max-width: 420px) {
-      .nav-badge { display: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<!-- ── NAVIGATION ──────────────────────────────────────── -->
-<nav id="navbar">
-  <a href="index.html" class="nav-wordmark">Rekko</a>
-  <div class="nav-right">
-    <a href="pricing.html" class="nav-link">Pricing</a>
-    <a href="compare-myfitnesspal.html" class="nav-link">Compare</a>
-    <a href="contact.html" class="nav-link">Contact</a>
-    <span class="nav-badge">🍎 Live on iOS</span>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="index.html" aria-label="Rekko home">Rekko</a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="index.html#logging">Logging</a></li><li><a href="index.html#check-ins">Check-ins</a></li><li><a href="index.html#coach">Coach</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare-myfitnesspal.html">Compare</a></li><li><a href="help/index.html">Help</a></li></ul></nav>
+    <a class="btn btn-primary btn-small" href="index.html#download">Start free trial</a>
   </div>
-</nav>
+</header>
+<main id="main">
 
-<!-- ── HERO ────────────────────────────────────────────── -->
 <section class="hero">
-  <div class="hero-content">
-    <h1 class="hero-headline">The macro tracker<br>that thinks</h1>
-    <p class="hero-sub">AI-powered food logging, adaptive macro targets, and a real AI coach — built for people who take their nutrition seriously.</p>
-    <div class="hero-badges">
-      <span class="badge-pill">⭐ Live on the App Store</span>
-      <span class="badge-pill">🤖 Coming to Google Play</span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Macro tracker for iPhone and Android</p>
+      <h1>Log in seconds. Adjust only when you agree.</h1>
+      <p class="hero-body">Describe a meal, snap a photo, or scan a barcode. Each week Rekko checks your real progress and suggests new targets, with the reason. Nothing changes until you approve it.</p>
+      <div class="store-buttons">
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
+          <span class="btn btn-ghost is-disabled" data-play role="link" aria-disabled="true">Google Play: coming soon</span>
+        </div>
+      <p class="hero-note">14-day free trial. No ads, ever.</p>
     </div>
-    <div class="hero-cta">
-      <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="btn-primary" target="_blank" rel="noopener">Download on the App Store</a>
-      <a href="pricing.html" class="btn-secondary">See pricing</a>
-    </div>
-  </div>
-  <div class="hero-phone">
-    <div class="phone-frame-large">
-      <img src="screenshots/01-dashboard.jpg" alt="Rekko app — home dashboard showing calories, macros, and logged meals">
+    <div class="hero-shot">
+      <div class="shot"><img src="screenshots/01-dashboard.jpg" width="239" height="520" alt="Rekko home screen showing calories remaining, protein, carb and fat progress, water, and logged meals."></div>
     </div>
   </div>
 </section>
 
-<!-- ── FEATURES ─────────────────────────────────────────── -->
-<section class="features">
-  <p class="section-label">Why Rekko</p>
-  <div class="features-grid">
-    <div class="feature-card">
-      <span class="feature-icon">🎯</span>
-      <h3 class="feature-title">Targets that adjust to you</h3>
-      <p class="feature-body">Rekko tracks your real weight trend and automatically fine-tunes your calorie and macro targets — no manual recalculating every few weeks.</p>
+<section class="section section-alt" id="logging">
+  <div class="wrap">
+    <h2>Four ways to log. Pick the fastest.</h2>
+    <p class="section-intro">Rekko searches USDA data first. When it estimates, it tells you how sure it is, and gives a range for restaurant meals instead of a fake exact number.</p>
+    <div class="grid grid-4">
+      <div class="card"><h3>Describe it</h3><p>Type what you ate in plain words. Rekko splits it into items you can adjust before you save.</p></div>
+      <div class="card"><h3>Snap a photo</h3><p>Take a picture of your plate. Rekko estimates each item and shows how confident it is in each one.</p></div>
+      <div class="card"><h3>Say it</h3><p>Tap the mic and describe your meal out loud. Good for when your hands are full.</p></div>
+      <div class="card"><h3>Scan the barcode</h3><p>Scan a packaged food and Rekko pulls its nutrition facts from the Open Food Facts database.</p></div>
     </div>
-    <div class="feature-card">
-      <span class="feature-icon">💬</span>
-      <h3 class="feature-title">An AI coach with real charts</h3>
-      <p class="feature-body">Ask anything about your nutrition and get personalized insights — plus on-demand charts pulled straight from your own logged data.</p>
+    <p class="fine" style="margin-top:20px">Not sure where a number came from? <a href="help/food-data.html">Read how Rekko sources food data</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="check-ins">
+  <div class="wrap">
+    <h2>Weekly check-ins you approve</h2>
+    <p class="section-intro">Once a week, Rekko compares what you logged with how your weight trend moved, then suggests new calorie and macro targets. You see the numbers behind it, and you choose what happens next.</p>
+    <div class="grid grid-3">
+      <div class="card"><span class="step-num" aria-hidden="true">1</span><h3>Log as usual</h3><p>After 8 logged days in a two-week window, plus two weigh-ins, your first check-in unlocks.</p></div>
+      <div class="card"><span class="step-num" aria-hidden="true">2</span><h3>See the why</h3><p>Your check-in shows your average intake, your estimated burn, your trend weight, and how many days and weigh-ins it used.</p></div>
+      <div class="card"><span class="step-num" aria-hidden="true">3</span><h3>You decide</h3><p>Apply the new targets or keep your current ones. Targets never drop below safe calorie minimums.</p></div>
     </div>
-    <div class="feature-card">
-      <span class="feature-icon">📸</span>
-      <h3 class="feature-title">Honest, flexible food logging</h3>
-      <p class="feature-body">Snap a photo, scan a barcode, or just describe your meal in plain language. Rekko shows its confidence level and source on every estimate — no fake precision.</p>
+    <p class="fine" style="margin-top:20px"><a href="help/weekly-check-ins.html">How weekly check-ins work</a></p>
+  </div>
+</section>
+
+<section class="section section-alt" id="coach">
+  <div class="wrap split">
+    <div>
+      <h2>A coach that knows how you slept</h2>
+      <p>Connect Apple Health or Health Connect, and the coach factors in your steps, sleep, and recovery when it answers. Your wearable shapes the advice, never your targets.</p>
+      <p>Works with Apple Watch, Oura, WHOOP, Garmin, and other devices that sync to Apple Health or Health Connect. What the coach can see depends on what your device shares.</p>
+      <p>Ask about your week and the coach can draw a chart from your own logged data.</p>
     </div>
-    <div class="feature-card">
-      <span class="feature-icon">📈</span>
-      <h3 class="feature-title">Smoothed trends, not noise</h3>
-      <p class="feature-body">A smoothed weight trend and TDEE graph filter out day-to-day water-weight swings so you can see what's actually happening with your body.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">⌚</span>
-      <h3 class="feature-title">Wearable-informed insights</h3>
-      <p class="feature-body">Connect Apple Watch, Oura, or WHOOP. Recovery, sleep, and HRV data inform your coach's insights — they never silently change your targets.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🔍</span>
-      <h3 class="feature-title">Real database + barcode scan</h3>
-      <p class="feature-body">Search a real food database or scan a barcode when you want fast, precise logging without the AI guesswork.</p>
+    <div>
+      <div class="shot"><img src="screenshots/02-ai-coach.jpg" width="239" height="520" loading="lazy" alt="Rekko coach chat answering a question about weight trend, with a weight trend chart."></div>
     </div>
   </div>
 </section>
 
-<!-- ── SCREENSHOTS ──────────────────────────────────────── -->
-<section class="screenshots">
-  <div class="screenshots-inner">
-    <p class="section-label">Built for Results</p>
-    <h2 class="section-headline">Every screen designed with purpose</h2>
-    <div class="screenshots-scroll-wrapper">
-      <div class="screenshots-grid">
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/01-dashboard.jpg" alt="Home dashboard with calories, macros, and logged meals" loading="lazy">
-          </div>
-          <span class="screenshot-label">Dashboard</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/02-ai-coach.jpg" alt="AI coach chat with an on-demand weight trend chart" loading="lazy">
-          </div>
-          <span class="screenshot-label">AI Coach</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/03-weight-trend.jpg" alt="Smoothed weight trend graph with goal progress" loading="lazy">
-          </div>
-          <span class="screenshot-label">Weight Trend</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/04-ai-food-logging.jpg" alt="AI food logger estimating macros from a photo with a confidence note" loading="lazy">
-          </div>
-          <span class="screenshot-label">AI Food Log</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/05-tdee-trend.jpg" alt="Estimated TDEE trend graph over time" loading="lazy">
-          </div>
-          <span class="screenshot-label">TDEE Trend</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/06-wearable-insights.jpg" alt="Wearable data screen showing recovery, sleep, steps, and HRV" loading="lazy">
-          </div>
-          <span class="screenshot-label">Wearables</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/07-energy-balance.jpg" alt="Energy balance screen showing intake versus estimated TDEE" loading="lazy">
-          </div>
-          <span class="screenshot-label">Energy Balance</span>
-        </div>
-        <div class="screenshot-item">
-          <div class="phone-frame-small">
-            <img src="screenshots/08-personal-records.jpg" alt="Personal records screen with streaks and weight milestones" loading="lazy">
-          </div>
-          <span class="screenshot-label">Milestones</span>
-        </div>
+<section class="section" id="switching">
+  <div class="wrap">
+    <h2>Bring your history with you</h2>
+    <p class="section-intro">Switching from another tracker? Export a CSV from your old app and import your weight history, saved foods, and daily macro totals. Column names don't have to match, because Rekko works out which column is which. Find it in Settings under Import.</p>
+    <a class="btn btn-ghost" href="help/import-from-another-app.html">How to import from another app</a>
+  </div>
+</section>
+
+<section class="section section-alt" id="built-by-one-person">
+  <div class="wrap">
+    <div class="founder-card">
+      <h2>Built by one person, for you</h2>
+      <p>Rekko isn't a venture-backed startup with a growth team. It's one developer who uses this app every single day and wants it to be genuinely good. That means I'm actually reachable: if something's broken, missing, or could just be better, tell me on the <a href="contact.html">Contact page</a> and you'll hear back from the person who builds it, not a support script.</p>
+      <p>It also means I'm working with a small, solo budget, so I have to be deliberate about what gets built next. As Rekko grows and becomes profitable, that profit goes back into the app: better wearable integration, smarter AI food logging, and the other features on the roadmap. It doesn't go out to investors, because there aren't any. Every subscription directly funds what gets built next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>One plan. Every feature.</h2>
+    <p class="section-intro">Start with 14 days free. Cancel anytime in your app store account.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <p class="price-name">Monthly</p>
+        <p class="price-amount">$11.99 <span class="price-period">a month</span></p>
+      </div>
+      <div class="price-card featured">
+        <span class="price-tag">Save 50%</span>
+        <p class="price-name">Yearly</p>
+        <p class="price-amount">$71.99 <span class="price-period">a year</span></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ── BUILT BY ONE PERSON ───────────────────────────────── -->
-<section class="founder" id="built-by-one-person">
-  <div class="founder-inner">
-    <span class="founder-badge">👋</span>
-    <h2 class="founder-title">Built by one person, for you</h2>
-    <p class="founder-body">Rekko isn't a venture-backed startup with a growth team — it's one developer who uses this app every single day and wants it to be genuinely good. That means I'm actually reachable: if something's broken, missing, or could just be better, tell me on the <a href="contact.html">Contact page</a> and you'll hear back from the person who builds it, not a support script.</p>
-    <p class="founder-body">It also means I'm working with a small, solo budget — so I have to be deliberate about what gets built next. As Rekko grows and becomes profitable, that profit goes back into the app: better wearable integration, smarter AI food logging, and the other features on the roadmap — not out to investors, because there aren't any. Every subscription directly funds what gets built next.</p>
-  </div>
-</section>
-
-<!-- ── DOWNLOAD CTA ──────────────────────────────────────── -->
-<section class="coming-soon" id="download">
-  <h2 class="coming-soon-headline">Ready to see your real progress?</h2>
-  <p class="coming-soon-sub">Download Rekko and start your 14-day free trial today.</p>
-
-  <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="cta-download" target="_blank" rel="noopener">Download on the App Store</a>
-
-  <div class="store-pills">
-    <a href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" class="store-pill" target="_blank" rel="noopener">🍎 App Store — Live Now</a>
-    <span class="store-pill">🤖 Google Play — Coming Soon</span>
-  </div>
-</section>
-
-<!-- ── FOOTER ───────────────────────────────────────────── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-left">
-      <span class="footer-wordmark">Rekko</span>
-      <p class="footer-copy">© 2026 Rekko LLC. All rights reserved.<br>Developed by Rekko LLC, a Texas limited liability company.</p>
+    <p class="price-note"><a href="pricing.html">See what's included</a></p>
+    <div style="margin-top:28px">
+      <div class="store-buttons" id="download">
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
+          <span class="btn btn-ghost is-disabled" data-play role="link" aria-disabled="true">Google Play: coming soon</span>
+        </div>
     </div>
-    <div class="footer-center">Rekko LLC · Houston, TX</div>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="https://userekko.com/rekko-legal/privacy.html">Privacy Policy</a>
-      <a href="https://userekko.com/rekko-legal/terms.html">Terms</a>
-      <a href="delete-account.html">Delete Account</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html" aria-label="Rekko home">Rekko</a>
+        <p class="health-note">Rekko gives general nutrition information and isn&#x27;t a substitute for medical advice. Talk to a doctor or registered dietitian before making big changes to your diet.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="help/index.html">Help</a></li>
+          <li><a href="releases.html">Release notes</a></li>
+          <li><a href="https://userekko.com/rekko-legal/privacy.html">Privacy Policy</a></li>
+          <li><a href="https://userekko.com/rekko-legal/terms.html">Terms</a></li>
+          <li><a href="delete-account.html">Delete Account</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">&copy; 2026 Rekko LLC, Houston, TX</p>
   </div>
 </footer>
-
-<script>
-  // Nav scroll blur
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', function () {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>
