@@ -19,7 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232BB5A3'/%3E%3Ctext x='16' y='22.5' font-family='Arial%2Csans-serif' font-size='19' font-weight='bold' text-anchor='middle' fill='%2306201C'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&amp;family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -34,104 +34,146 @@
 <main id="main">
 
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Macro tracker for iPhone and Android</p>
-      <h1>Log in seconds. Adjust only when you agree.</h1>
-      <p class="hero-body">Describe a meal, snap a photo, or scan a barcode. Each week Rekko checks your real progress and suggests new targets, with the reason. Nothing changes until you approve it.</p>
+      <h1><span>Log in seconds.</span> <span>Adjust only when you agree.</span></h1>
+      <p class="lead">Describe a meal, snap a photo, or scan a barcode.</p>
       <div class="store-buttons">
-          <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.userekko.app" target="_blank" rel="noopener">Get it on Google Play</a>
-        </div>
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.userekko.app" target="_blank" rel="noopener">Get it on Google Play</a>
+      </div>
       <p class="hero-note">14-day free trial. No ads, ever.</p>
     </div>
-    <div class="hero-shot">
-      <div class="shot"><img src="screenshots/01-dashboard.jpg" width="239" height="520" alt="Rekko home screen showing calories remaining, protein, carb and fat progress, water, and logged meals."></div>
+    <div class="hero-visual">
+      <!-- Screenshot slot: replace screens/home.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 1: Today screen: calories left, macros, water, meals (screens/home.webp, 640×1327)"><img src="screens/home.webp" width="640" height="1327" fetchpriority="high" alt="Rekko home screen showing calories remaining, protein, carb and fat progress, water, and logged meals."></figure>
+      <div class="label">
+        <p class="label-top"><span>Weekly check-in</span><span>Rekko</span></p>
+        <p>Each week Rekko checks your real progress and suggests new targets, with the reason.</p>
+        <p><strong>Nothing changes until you approve it.</strong></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="logging">
-  <div class="wrap">
-    <h2>Four ways to log. Pick the fastest.</h2>
-    <p class="section-intro">Rekko searches USDA data first. When it estimates, it tells you how sure it is, and gives a range for restaurant meals instead of a fake exact number.</p>
-    <div class="grid grid-4">
-      <div class="card"><h3>Describe it</h3><p>Type what you ate in plain words. Rekko splits it into items you can adjust before you save.</p></div>
-      <div class="card"><h3>Snap a photo</h3><p>Take a picture of your plate. Rekko estimates each item and shows how confident it is in each one.</p></div>
-      <div class="card"><h3>Say it</h3><p>Tap the mic and describe your meal out loud. Good for when your hands are full.</p></div>
-      <div class="card"><h3>Scan the barcode</h3><p>Scan a packaged food and Rekko pulls its nutrition facts from the Open Food Facts database.</p></div>
+<section class="section" id="logging">
+  <div class="container log-grid">
+    <div class="tray">
+      <!-- Screenshot slot: replace screens/food-photo.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 2: Logging a meal from a photo (screens/food-photo.webp, 640×1327)"><img src="screens/food-photo.webp" width="640" height="1327" loading="lazy" alt="Rekko AI food logger estimating a photo of banana bread with walnuts, with calories, protein, carbs and fat and a note on how sure the estimate is."></figure>
     </div>
-    <p class="fine" style="margin-top:20px">Not sure where a number came from? <a href="help/food-data.html">Read how Rekko sources food data</a>.</p>
+    <div class="log-copy">
+      <h2>Four ways to log. Pick the fastest.</h2>
+      <p class="lead">Rekko searches USDA data first. When it estimates, it tells you how sure it is, and gives a range for restaurant meals instead of a fake exact number.</p>
+      <ul class="rows">
+        <li><h3>Describe it</h3><p>Type what you ate in plain words. Rekko splits it into items you can adjust before you save.</p></li>
+        <li><h3>Snap a photo</h3><p>Take a picture of your plate. Rekko estimates each item and shows how confident it is in each one.</p></li>
+        <li><h3>Say it</h3><p>Tap the mic and describe your meal out loud. Good for when your hands are full.</p></li>
+        <li><h3>Scan the barcode</h3><p>Scan a packaged food and Rekko pulls its nutrition facts from the Open Food Facts database.</p></li>
+      </ul>
+      <p class="fine">Not sure where a number came from? <a href="help/food-data.html">Read how Rekko sources food data</a>.</p>
+    </div>
   </div>
 </section>
 
-<section class="section" id="check-ins">
-  <div class="wrap">
-    <h2>Weekly check-ins you approve</h2>
-    <p class="section-intro">Once a week, Rekko compares what you logged with how your weight trend moved, then suggests new calorie and macro targets. You see the numbers behind it, and you choose what happens next.</p>
-    <div class="grid grid-3">
-      <div class="card"><span class="step-num" aria-hidden="true">1</span><h3>Log as usual</h3><p>After 8 logged days in a two-week window, plus two weigh-ins, your first check-in unlocks.</p></div>
-      <div class="card"><span class="step-num" aria-hidden="true">2</span><h3>See the why</h3><p>Your check-in shows your average intake, your estimated burn, your trend weight, and how many days and weigh-ins it used.</p></div>
-      <div class="card"><span class="step-num" aria-hidden="true">3</span><h3>You decide</h3><p>Apply the new targets or keep your current ones. Targets never drop below safe calorie minimums.</p></div>
+<section class="section band-tint" id="check-ins">
+  <div class="container">
+    <div class="head-split">
+      <h2>Weekly check&#8209;ins you approve</h2>
+      <p class="lead">Once a week, Rekko compares what you logged with how your weight trend moved, then suggests new calorie and macro targets. You see the numbers behind it, and you choose what happens next.</p>
     </div>
-    <p class="fine" style="margin-top:20px"><a href="help/weekly-check-ins.html">How weekly check-ins work</a></p>
+    <div class="loop">
+      <ol class="loop-nodes">
+        <li class="loop-node"><div class="label"><p class="label-top"><span>1</span><span>You log</span></p><h3>Log as usual</h3><p>After 8 logged days in a two-week window, plus two weigh-ins, your first check-in is ready.</p></div></li>
+        <li class="loop-node"><div class="label"><p class="label-top"><span>2</span><span>Rekko checks</span></p><h3>See the why</h3><p>Your check-in shows your average intake, your estimated burn, your trend weight, and how many days and weigh-ins it used.</p></div></li>
+        <li class="loop-node loop-node--you"><div class="label"><p class="label-top"><span>3</span><span>You approve</span></p><h3>You decide</h3><p>Apply the new targets or keep your current ones. Targets never drop below safe calorie minimums.</p></div></li>
+      </ol>
+      <p class="loop-return"><span>Once a week, the loop runs again</span></p>
+    </div>
+    <div class="loop-screens">
+      <!-- Screenshot slot: replace screens/weight-trend.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 3: Weight trend with the smoothed line (screens/weight-trend.webp, 640×1327)"><img src="screens/weight-trend.webp" width="640" height="1327" loading="lazy" alt="Rekko weight trend screen with current trend weight, change over time, goal, and a smoothed trend line through daily weigh-ins."></figure>
+      <!-- Screenshot slot: replace screens/tdee.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 4: Estimated TDEE vs your calorie target (screens/tdee.webp, 640×1327)"><img src="screens/tdee.webp" width="640" height="1327" loading="lazy" alt="Rekko estimated TDEE screen showing estimated daily burn from intake and weight trend, compared with the current calorie target."></figure>
+      <div class="loop-aside">
+        <p class="claim">See your real trend, not today’s noisy number.</p>
+        <p class="claim">Track your real metabolism over time, not a one-time guess.</p>
+        <p class="fine"><a href="help/weekly-check-ins.html">How weekly check-ins work</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section section-alt" id="coach">
-  <div class="wrap split">
-    <div>
+<section class="section site-band" id="coach">
+  <div class="container coach-grid">
+    <div class="coach-copy">
       <h2>A coach that knows how you slept</h2>
       <p>Connect Apple Health or Health Connect, and the coach factors in your steps, sleep, and recovery when it answers. Your wearable shapes the advice, never your targets.</p>
-      <p>Works with Apple Watch, Oura, WHOOP, Garmin, and other devices that sync to Apple Health or Health Connect. What the coach can see depends on what your device shares.</p>
       <p>Ask about your week and the coach can draw a chart from your own logged data.</p>
+      <p class="devices">Works with Apple Watch, Oura, WHOOP, Garmin, and other devices that sync to Apple Health or Health Connect. What the coach can see depends on what your device shares.</p>
     </div>
-    <div>
-      <div class="shot"><img src="screenshots/02-ai-coach.jpg" width="239" height="520" loading="lazy" alt="Rekko coach chat answering a question about weight trend, with a weight trend chart."></div>
+    <div class="coach-screens">
+      <!-- Screenshot slot: replace screens/coach.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 5: AI coach chat (screens/coach.webp, 640×1327)"><img src="screens/coach.webp" width="640" height="1327" loading="lazy" alt="Rekko coach chat answering a question about weight trend, with a weight trend chart."></figure>
+      <!-- Screenshot slot: replace screens/wearables.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 6: Wearable card: recovery, sleep, steps, active calories (screens/wearables.webp, 640×1327)"><img src="screens/wearables.webp" width="640" height="1327" loading="lazy" alt="Rekko wearable data card showing recovery, sleep, steps and active calories from a connected device."></figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="switching">
-  <div class="wrap">
-    <h2>Bring your history with you</h2>
-    <p class="section-intro">Switching from another tracker? Export a CSV from your old app and import your weight history, saved foods, and daily macro totals. Column names don't have to match, because Rekko works out which column is which. Find it in Settings under Import.</p>
-    <a class="btn btn-ghost" href="help/import-from-another-app.html">How to import from another app</a>
-  </div>
-</section>
-
-<section class="section section-alt" id="built-by-one-person">
-  <div class="wrap">
-    <div class="founder-card">
-      <h2>Built by one person, for you</h2>
-      <p>Rekko isn't a venture-backed startup with a growth team. It's one developer who uses this app every single day and wants it to be genuinely good. That means I'm actually reachable: if something's broken, missing, or could just be better, tell me on the <a href="contact.html">Contact page</a> and you'll hear back from the person who builds it, not a support script.</p>
-      <p>It also means I'm working with a small, solo budget, so I have to be deliberate about what gets built next. As Rekko grows and becomes profitable, that profit goes back into the app: better wearable integration, smarter AI food logging, and the other features on the roadmap. It doesn't go out to investors, because there aren't any. Every subscription directly funds what gets built next.</p>
+  <div class="container import-grid">
+    <div class="import-copy">
+      <h2>Bring your history with you</h2>
+      <p>Switching from another tracker? Export a CSV from your old app and import your weight history, saved foods, and daily macro totals. Column names don’t have to match, because Rekko works out which column is which. Find it in Settings under Import.</p>
+      <a class="btn btn-ghost" href="help/import-from-another-app.html">How to import from another app</a>
+    </div>
+    <div class="label">
+      <p class="label-top"><span>Import from CSV</span><span>Settings</span></p>
+      <ul class="checklist">
+        <li>Weight history <span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span></li>
+        <li>Saved foods <span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span></li>
+        <li>Daily macro totals <span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span></li>
+      </ul>
+      <p class="label-foot">Any column names</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="pricing">
-  <div class="wrap">
-    <h2>One plan. Every feature.</h2>
-    <p class="section-intro">Start with 14 days free. Cancel anytime in your app store account.</p>
-    <div class="price-grid">
-      <div class="price-card">
-        <p class="price-name">Monthly</p>
-        <p class="price-amount">$11.99 <span class="price-period">a month</span></p>
-      </div>
-      <div class="price-card featured">
-        <span class="price-tag">Save 50%</span>
-        <p class="price-name">Yearly</p>
-        <p class="price-amount">$71.99 <span class="price-period">a year</span></p>
-      </div>
+<section class="section" id="built-by-one-person">
+  <div class="container letter-grid">
+    <h2>Built by one person, for you</h2>
+    <div class="letter-body">
+      <p>Rekko isn’t a venture-backed startup with a growth team. It’s one developer who uses this app every single day and wants it to be genuinely good. That means I’m actually reachable: if something’s broken, missing, or could just be better, tell me on the <a href="contact.html">Contact page</a> and you’ll hear back from the person who builds it, not a support script.</p>
+      <p>It also means I’m working with a small, solo budget, so I have to be deliberate about what gets built next. As Rekko grows and becomes profitable, that profit goes back into the app: better wearable integration, smarter AI food logging, and the other features on the roadmap. It doesn’t go out to investors, because there aren’t any. Every subscription directly funds what gets built next.</p>
     </div>
-    <p class="price-note"><a href="pricing.html">See what's included</a></p>
-    <div style="margin-top:28px">
-      <div class="store-buttons" id="download">
-          <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.userekko.app" target="_blank" rel="noopener">Get it on Google Play</a>
+  </div>
+</section>
+
+<section class="section band-tint" id="pricing">
+  <div class="container close-grid">
+    <div class="close-copy">
+      <h2>All of Rekko in one subscription</h2>
+      <p class="section-intro">Start with 14 days free. Cancel anytime in your app store account.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <p class="price-name">Monthly</p>
+          <p class="price-amount">$11.99 <span class="price-period">a month</span></p>
         </div>
+        <div class="price-card featured">
+          <span class="price-tag">Save 50%</span>
+          <p class="price-name">Yearly</p>
+          <p class="price-amount">$71.99 <span class="price-period">a year</span></p>
+        </div>
+      </div>
+      <p class="price-note"><a href="pricing.html">See what’s included</a></p>
+      <div class="store-buttons" id="download">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/rekko-macro-tracker/id6794868455" target="_blank" rel="noopener">Download on the App Store</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.userekko.app" target="_blank" rel="noopener">Get it on Google Play</a>
+      </div>
     </div>
+    <!-- Screenshot slot: replace screens/records.webp (640x1327 WebP) -->
+      <figure class="screen" data-shot="Slot 7: Personal records: best streak, best week, weights (screens/records.webp, 640×1327)"><img src="screens/records.webp" width="640" height="1327" loading="lazy" alt="Rekko personal records screen showing best streak, best week, lowest weight and highest weight."></figure>
   </div>
 </section>
 
@@ -141,7 +183,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="wordmark" href="index.html" aria-label="Rekko home">Rekko</a>
-        <p class="health-note">Rekko gives general nutrition information and isn&#x27;t a substitute for medical advice. Talk to a doctor or registered dietitian before making big changes to your diet.</p>
+        <p class="health-note">Rekko gives general nutrition information and isn’t a substitute for medical advice. Talk to a doctor or registered dietitian before making big changes to your diet.</p>
       </div>
       <nav aria-label="Footer">
         <ul class="footer-links">

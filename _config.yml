@@ -1,0 +1,5 @@
+# GitHub Pages build settings. Keeps internal notes in the repo but off the live site.
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - screens/README.md
