@@ -1,9 +1,9 @@
 // Rekko site script. The only job: turn the Google Play button on.
 //
-// To launch Google Play: change PLAY_LIVE to true and publish. Every
-// "Google Play: coming soon" button on the site (marked data-play) becomes
-// a working "Get it on Google Play" link. With false, they stay disabled.
-const PLAY_LIVE = false;
+// Google Play is live. The site links to it directly in the HTML. If a button
+// is ever marked data-play and PLAY_LIVE is true, this turns it into a working
+// "Get it on Google Play" link.
+const PLAY_LIVE = true;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.userekko.app';
 
 if (PLAY_LIVE) {
