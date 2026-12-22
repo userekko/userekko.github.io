@@ -17,8 +17,9 @@ what it shows.
 
 | Slot | File | What it should show | Where on the page |
 |---|---|---|---|
-| 1 | checkin-loop.mp4 + checkin-loop-poster.webp | Weekly check-in: the Home card, the suggested target, applying it, then Insights | Hero |
-| 2 | food-photo.webp | Logging a meal from a photo | Logging |
+| 1 | checkin-loop.mp4 + checkin-loop-poster.webp | Weekly check-in: the Home check-in card, the results, then How is this calculated? | Hero |
+| 2 | food-photo.webp | AI food logger results for the meal in food-meal.webp, with totals and the Log button | Logging |
+| 2a | food-meal.webp (600 x 783) | The meal photo itself, shown as a print beside the phone | Logging |
 | 3 | weight-trend.webp | Weight trend with the smoothed line | Weekly check-ins |
 | 4 | tdee.webp | Estimated TDEE vs the calorie target | Weekly check-ins |
 | 5 | coach.webp | AI coach chat | Coach |

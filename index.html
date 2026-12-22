@@ -46,8 +46,8 @@
       <p class="hero-note">14-day free trial. No ads, ever.</p>
     </div>
     <div class="hero-visual">
-      <!-- Screenshot slot: replace screens/checkin-loop.mp4 (660x1434 H.264, muted, no audio) and its first frame screens/checkin-loop-poster.webp (660x1434 WebP) -->
-      <figure class="screen" data-shot="Slot 1: Weekly check-in video: review, apply, then Insights (screens/checkin-loop.mp4 + checkin-loop-poster.webp, 660×1434)"><video muted autoplay loop playsinline preload="metadata" poster="screens/checkin-loop-poster.webp" width="660" height="1434" tabindex="0" role="button" aria-label="Rekko weekly check-in suggesting a target of 2,208 calories, up 158 from 2,050. Applying it updates Home to 2,208 calories, then Insights shows energy balance, the estimated burn, a note that weight is moving in the right direction, personal records, and the change listed under Macro Adjustments, and ends on the weight trend: 183.9 lb current trend, down 6.6 lb over 30 days, with the trend chart. Select to pause or play."><source src="screens/checkin-loop.mp4" type="video/mp4"></video><script>
+      <!-- Screenshot slot: replace screens/checkin-loop.mp4 (660x1434 H.264, about 12 s, muted, no audio: Home check-in card, then the results, then How is this calculated?) and its first frame screens/checkin-loop-poster.webp (660x1434 WebP) -->
+      <figure class="screen" data-shot="Slot 1: Weekly check-in video: Home check-in card, results, How is this calculated? (screens/checkin-loop.mp4 + checkin-loop-poster.webp, 660×1434)"><video muted autoplay loop playsinline preload="metadata" poster="screens/checkin-loop-poster.webp" width="660" height="1434" tabindex="0" role="button" aria-label="Rekko weekly check-in. Alex taps Start check-in on Home, and the check-in suggests a target of 2,208 calories, up 158 from 2,050, based on an average intake of 2,102 calories and an estimated burn of 2,882, to reach 175 lb by Feb 6, 2027. Then How is this calculated? explains the method. Select to pause or play."><source src="screens/checkin-loop.mp4" type="video/mp4"></video><script>
         // Runs as the video is parsed, before playback starts.
         // Reduced motion: no autoplay, the poster stays until the visitor selects the video.
         // Click, tap, Enter or Space toggles pause and play (WCAG 2.2.2), with no visible controls.
@@ -81,8 +81,10 @@
 <section class="section" id="logging">
   <div class="container log-grid">
     <div class="tray">
-      <!-- Screenshot slot: replace screens/food-photo.webp (660x1434 WebP) -->
-      <figure class="screen" data-shot="Slot 2: Logging a meal from a photo (screens/food-photo.webp, 660×1434)"><img src="screens/food-photo.webp" width="660" height="1434" loading="lazy" alt="Rekko AI food logger with a photo of steak frites and the note “from Whiskey Cake”, estimating sliced steak with chimichurri, fries and a Caesar salad, each with a calorie range and macros."></figure>
+      <!-- Meal card: replace screens/food-meal.webp (600x783 WebP), the photo the user took of the meal in slot 2 -->
+      <figure class="meal-card"><img src="screens/food-meal.webp" width="600" height="783" loading="lazy" alt="The meal photo: sliced steak topped with chimichurri, with a side salad in a bowl."><figcaption>Your photo</figcaption></figure>
+      <!-- Screenshot slot: replace screens/food-photo.webp (660x1434 WebP), the AI food logger's results for the meal card's photo -->
+      <figure class="screen" data-shot="Slot 2: AI food logger results for the meal photo, with totals and Log button (screens/food-photo.webp, 660×1434)"><img src="screens/food-photo.webp" width="660" height="1434" loading="lazy" alt="Rekko AI food logger results for that photo: sliced steak with chimichurri 480 to 560 calories, fries 350 to 420, Caesar salad 280 to 360, each with macros and a note that restaurant portions vary, totaling 1,220 calories, 68 g protein, 58 g carbs and 76 g fat, with a Log 1220 kcal button."></figure>
     </div>
     <div class="log-copy">
       <h2>Four ways to log. Pick the fastest.</h2>

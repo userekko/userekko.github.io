@@ -64,12 +64,12 @@ Never:
 
 ## Evidence on Hand
 
-- App screenshots: `screens/*.webp`: food-photo, weight-trend, tdee, coach, wearables, records and checkin-card, checkin-review, checkin-explainer (660x1434, dark mode, December 2026 captures); energy-balance (640x1327, cropped from the earlier store set). Hero video: `screens/checkin-loop.mp4` (660x1434, 26 seconds, the weekly check-in from the Home card through applying the new target to Insights) with poster `screens/checkin-loop-poster.webp`. Share image: `og-image.jpg` (1200x630). Slot guide in `screens/README.md`.
+- App screenshots: `screens/*.webp`: food-photo, weight-trend, tdee, coach, wearables, records and checkin-card, checkin-review, checkin-explainer (660x1434, dark mode, December 2026 captures); energy-balance (640x1327, cropped from the earlier store set). Hero video: `screens/checkin-loop.mp4` (660x1434, about 12 seconds: the Home check-in card, the check-in results, then "How is this calculated?") with poster `screens/checkin-loop-poster.webp`. Meal photo for the food logger: `screens/food-meal.webp` (600x783), the photo whose results `food-photo.webp` shows. Share image: `og-image.jpg` (1200x630). Slot guide in `screens/README.md`.
 - Store captions written by the developer, for example "See your real trend, not today's noisy number." and "Track your real metabolism over time, not a one-time guess."
 - The MyFitnessPal comparison, checked against MyFitnessPal's own pages on 27 November 2026.
 - The developer's letter on the home page.
 - Absent, never to be invented: testimonials, ratings, download or user counts, press, partner logos, outcome statistics.
-- Planned: short screen recordings of photo logging and approving a check-in.
+- Hero: a screen recording of a weekly check-in (results, then How is this calculated?). Planned: a short recording of photo logging.
 
 ## Product Principles
 

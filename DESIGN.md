@@ -222,7 +222,7 @@ Moulded and tactile: they stand on a 3px base and press down into it.
 - Focus: 2px Focus outline, 3px offset, instant. Disabled: 55% opacity, no press.
 
 ### Label (signature)
-The check-in card: Label White, 10px radius, 24px padding, Card shadow. A header line in label type with two ends (a number or name on the left, a role on the right) over a dashed Rule, then the content. Used for the hero's "Weekly check-in" card, the loop steps and the import checklist.
+The check-in card: Label White, 10px radius, 24px padding, Card shadow. A header line in label type with two ends (a number or name on the left, a role on the right) over a dashed Rule, then the content. Used for the hero's "Weekly check-in" card (never over the phone: beside it on wide screens, centred below it, at most 340px wide, at 60rem and narrower), the loop steps and the import checklist.
 
 ### Check-in loop (signature)
 Three labels in a row joined by Deep Teal arrows, with a dashed Deep Teal return path under them labelled "Once a week, the loop runs again". "You approve" is outlined in Deep Teal. Its motion: steps rise in order (560ms, 420ms apart), arrows draw (360ms), the return path draws back (760ms). Plays once; fully drawn with reduced motion or no scripts. The only other motion on the site is the hero video (see Phone screen), which loops until the visitor pauses it.
@@ -231,7 +231,7 @@ Three labels in a row joined by Deep Teal arrows, with a dashed Deep Teal return
 Real app screenshots, 660x1434 WebP (energy-balance is an older 640x1327 crop), in a 28px-radius frame with the Lift shadow on a Night Band backing. Each is a named slot (`data-shot`) replaceable by one file; `?slots` in the URL labels them. The hero phone is a muted, looping video of the weekly check-in in the same frame, with no visible controls. Clicking or tapping it, or pressing Enter or Space when it has focus, pauses or plays it. Visitors who prefer reduced motion see its poster frame until they select it.
 
 ### Tray and hero panel
-The phone sits on a surface: the hero uses a solid Rekko Teal panel; the logging section a softer teal tray with an inner highlight.
+The phone sits on a surface: the hero uses a solid Rekko Teal panel; the logging section a softer teal tray with an inner highlight. On the tray, the meal photo the logger analysed sits beside the phone as a print: Label White border, Card shadow, tilted 4 degrees, captioned "Your photo". It never overlaps the phone; on narrow screens it stacks above it, tilted 2 degrees.
 
 ### Price card
 Label White, 14px radius, 40px padding, Card shadow. Price in lining tabular figures, period on its own line. The yearly card carries the Deep Teal outline and a small pill tag.
