@@ -6,12 +6,18 @@ size, nothing else needs changing; if not, update its `width` and `height` in
 index.html so the page reserves the right space while it loads.
 
 Size: 660 x 1434 pixels, WebP, the phone screen only (no store caption, no
-bezel). food-photo.webp and energy-balance.webp are older 640 x 1327 crops. To
-see every slot labelled on the page, open http://127.0.0.1:8765/index.html?slots
+bezel). energy-balance.webp is an older 640 x 1327 crop. To see every slot
+labelled on the page, open http://127.0.0.1:8765/index.html?slots
+
+Slot 1 is a video, not a still: checkin-loop.mp4 (660 x 1434, H.264, no audio
+track; it plays muted on a loop) with checkin-loop-poster.webp, its first
+frame, shown while it loads and to visitors who prefer reduced motion. Replace
+both together, and update the video's aria-label in index.html to describe
+what it shows.
 
 | Slot | File | What it should show | Where on the page |
 |---|---|---|---|
-| 1 | home.webp | Today screen: calories left, macros, water, meals | Hero |
+| 1 | checkin-loop.mp4 + checkin-loop-poster.webp | Weekly check-in: the Home card, the suggested target, applying it, then Insights | Hero |
 | 2 | food-photo.webp | Logging a meal from a photo | Logging |
 | 3 | weight-trend.webp | Weight trend with the smoothed line | Weekly check-ins |
 | 4 | tdee.webp | Estimated TDEE vs the calorie target | Weekly check-ins |

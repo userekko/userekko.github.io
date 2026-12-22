@@ -138,7 +138,9 @@ a:active { color: var(--color-ink); }
 
 /* Screens: the app's own, never a drawn phone ---------------------------- */
 .screen { margin: 0; border-radius: 28px; box-shadow: var(--shadow-lift); background: var(--color-band); }
-.screen img { width: 100%; height: auto; border-radius: 28px; }
+.screen img, .screen video { width: 100%; height: auto; border-radius: 28px; }
+.screen video { cursor: pointer; }
+.screen video:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 /* Screenshot slots: open any page with ?slots to see each slot's label. */
 .show-slots .screen { position: relative; outline: 2px dashed var(--color-accent); outline-offset: 6px; }
 .show-slots .screen::after { content: attr(data-shot); position: absolute; inset: auto var(--space-sm) var(--space-sm); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm, 8px); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); line-height: 1.3; }

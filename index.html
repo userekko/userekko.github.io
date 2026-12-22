@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&amp;family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="preload" as="image" href="screens/checkin-loop-poster.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,8 +46,29 @@
       <p class="hero-note">14-day free trial. No ads, ever.</p>
     </div>
     <div class="hero-visual">
-      <!-- Screenshot slot: replace screens/home.webp (660x1434 WebP) -->
-      <figure class="screen" data-shot="Slot 1: Today screen: calories left, macros, water, meals (screens/home.webp, 660×1434)"><img src="screens/home.webp" width="660" height="1434" fetchpriority="high" alt="Rekko home screen showing calories remaining, protein, carb and fat progress, water, and logged meals."></figure>
+      <!-- Screenshot slot: replace screens/checkin-loop.mp4 (660x1434 H.264, muted, no audio) and its first frame screens/checkin-loop-poster.webp (660x1434 WebP) -->
+      <figure class="screen" data-shot="Slot 1: Weekly check-in video: review, apply, then Insights (screens/checkin-loop.mp4 + checkin-loop-poster.webp, 660×1434)"><video muted autoplay loop playsinline preload="metadata" poster="screens/checkin-loop-poster.webp" width="660" height="1434" tabindex="0" role="button" aria-label="Rekko weekly check-in suggesting a target of 2,208 calories, up 158 from 2,050. Applying it updates Home to 2,208 calories, then Insights shows energy balance, the estimated burn, a note that weight is moving in the right direction, personal records, and the change listed under Macro Adjustments, and ends on the weight trend: 183.9 lb current trend, down 6.6 lb over 30 days, with the trend chart. Select to pause or play."><source src="screens/checkin-loop.mp4" type="video/mp4"></video><script>
+        // Runs as the video is parsed, before playback starts.
+        // Reduced motion: no autoplay, the poster stays until the visitor selects the video.
+        // Click, tap, Enter or Space toggles pause and play (WCAG 2.2.2), with no visible controls.
+        (function (v) {
+          var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+          var chosen = false; // once the visitor toggles it, their choice wins over the system setting
+          if (mq && mq.matches) { v.removeAttribute('autoplay'); v.pause(); }
+          if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+            if (chosen) return;
+            if (mq.matches) v.pause(); else v.play().catch(function () {});
+          });
+          function toggle() {
+            chosen = true;
+            if (v.paused) v.play().catch(function () {}); else v.pause();
+          }
+          v.addEventListener('click', toggle);
+          v.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+          });
+        })(document.currentScript.previousElementSibling);
+      </script></figure>
       <div class="label">
         <p class="label-top"><span>Weekly check-in</span><span>Rekko</span></p>
         <p>Each week Rekko checks your real progress and suggests new targets, with the reason.</p>
@@ -59,8 +81,8 @@
 <section class="section" id="logging">
   <div class="container log-grid">
     <div class="tray">
-      <!-- Screenshot slot: replace screens/food-photo.webp (640x1327 WebP) -->
-      <figure class="screen" data-shot="Slot 2: Logging a meal from a photo (screens/food-photo.webp, 640×1327)"><img src="screens/food-photo.webp" width="640" height="1327" loading="lazy" alt="Rekko AI food logger estimating a photo of banana bread with walnuts, with calories, protein, carbs and fat and a note on how sure the estimate is."></figure>
+      <!-- Screenshot slot: replace screens/food-photo.webp (660x1434 WebP) -->
+      <figure class="screen" data-shot="Slot 2: Logging a meal from a photo (screens/food-photo.webp, 660×1434)"><img src="screens/food-photo.webp" width="660" height="1434" loading="lazy" alt="Rekko AI food logger with a photo of steak frites and the note “from Whiskey Cake”, estimating sliced steak with chimichurri, fries and a Caesar salad, each with a calorie range and macros."></figure>
     </div>
     <div class="log-copy">
       <h2>Four ways to log. Pick the fastest.</h2>

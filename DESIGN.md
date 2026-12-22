@@ -225,10 +225,10 @@ Moulded and tactile: they stand on a 3px base and press down into it.
 The check-in card: Label White, 10px radius, 24px padding, Card shadow. A header line in label type with two ends (a number or name on the left, a role on the right) over a dashed Rule, then the content. Used for the hero's "Weekly check-in" card, the loop steps and the import checklist.
 
 ### Check-in loop (signature)
-Three labels in a row joined by Deep Teal arrows, with a dashed Deep Teal return path under them labelled "Once a week, the loop runs again". "You approve" is outlined in Deep Teal. It is the site's one motion: steps rise in order (560ms, 420ms apart), arrows draw (360ms), the return path draws back (760ms). Plays once; fully drawn with reduced motion or no scripts.
+Three labels in a row joined by Deep Teal arrows, with a dashed Deep Teal return path under them labelled "Once a week, the loop runs again". "You approve" is outlined in Deep Teal. Its motion: steps rise in order (560ms, 420ms apart), arrows draw (360ms), the return path draws back (760ms). Plays once; fully drawn with reduced motion or no scripts. The only other motion on the site is the hero video (see Phone screen), which loops until the visitor pauses it.
 
 ### Phone screen
-Real app screenshots, 660x1434 WebP (food-photo and energy-balance are older 640x1327 crops), in a 28px-radius frame with the Lift shadow on a Night Band backing. Each is a named slot (`data-shot`) replaceable by one file; `?slots` in the URL labels them.
+Real app screenshots, 660x1434 WebP (energy-balance is an older 640x1327 crop), in a 28px-radius frame with the Lift shadow on a Night Band backing. Each is a named slot (`data-shot`) replaceable by one file; `?slots` in the URL labels them. The hero phone is a muted, looping video of the weekly check-in in the same frame, with no visible controls. Clicking or tapping it, or pressing Enter or Space when it has focus, pauses or plays it. Visitors who prefer reduced motion see its poster frame until they select it.
 
 ### Tray and hero panel
 The phone sits on a surface: the hero uses a solid Rekko Teal panel; the logging section a softer teal tray with an inner highlight.
