@@ -6,7 +6,7 @@
 /* Hallmark · reworded hero line to "Describe a meal, snap a photo, or scan a barcode." · 58 caps the hero at one sentence; the other two sentences moved verbatim into the check-in label beside the screen */
 /* Hallmark · reworded "your first check-in unlocks" to "your first check-in is ready" (/), "When a check-in unlocks" to "When a check-in is ready" (/help), "What unlocks your first check-in" to "What your first check-in needs" (/help/weekly-check-ins), "Your first check-in unlocks after" to "Your first check-in is ready after" (/releases) · 19 names "unlocks" */
 /* Hallmark · reworded "Weekly check-ins you approve" to the same words with a non-breaking hyphen · kept the heading, stopped it splitting at "check-" */
-/* Hallmark · dropped 01-dashboard.jpg, 02-ai-coach.jpg · replaced by the same screens at full resolution without the store captions (screens/home.webp, screens/coach.webp); the files stay for og:image */
+/* Hallmark · dropped 01-dashboard.jpg, 02-ai-coach.jpg · replaced by the same screens at full resolution without the store captions (screens/home.webp, screens/coach.webp); og:image now uses og-image.jpg, so screenshots/ was removed */
 /* Hallmark · waive 44c · inner pages open on a Banner head with the article directly under it · help articles, pricing and legal pages are read top to bottom, not browsed */
 /* Hallmark · waive 78 · help articles and release notes set their many h2s at 31px under a 60px page head · long reference pages with eight or more sections would read as posters at section size */
 /* Hallmark · waive 59 · 64px between the inner-page head and its article · the head introduces the article it sits on, not a separate section */

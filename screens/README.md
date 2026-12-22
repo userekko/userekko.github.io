@@ -1,11 +1,13 @@
 # App screenshots
 
 Each screenshot on the home page is one file here. To update one, save the new
-screenshot over the old file with the same name. Nothing else needs changing.
+screenshot over the old file with the same name. If the new file is the same
+size, nothing else needs changing; if not, update its `width` and `height` in
+index.html so the page reserves the right space while it loads.
 
-Size: 640 x 1327 pixels, WebP, the phone screen only (no store caption, no
-bezel), corners rounded with transparency. To see every slot labelled on the
-page, open http://127.0.0.1:8765/index.html?slots
+Size: 660 x 1434 pixels, WebP, the phone screen only (no store caption, no
+bezel). food-photo.webp and energy-balance.webp are older 640 x 1327 crops. To
+see every slot labelled on the page, open http://127.0.0.1:8765/index.html?slots
 
 | Slot | File | What it should show | Where on the page |
 |---|---|---|---|

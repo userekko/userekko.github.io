@@ -64,7 +64,7 @@ Never:
 
 ## Evidence on Hand
 
-- App screenshots: `screens/*.webp` (640x1327, cropped from the store set): home, food-photo, weight-trend, tdee, coach, wearables, records, energy-balance. Slot guide in `screens/README.md`. Older captures in `screenshots/`.
+- App screenshots: `screens/*.webp`: home, weight-trend, tdee, coach, wearables, records and checkin-card, checkin-review, checkin-explainer (660x1434, dark mode, December 2026 captures); food-photo and energy-balance (640x1327, cropped from the earlier store set). Share image: `og-image.jpg` (1200x630). Slot guide in `screens/README.md`.
 - Store captions written by the developer, for example "See your real trend, not today's noisy number." and "Track your real metabolism over time, not a one-time guess."
 - The MyFitnessPal comparison, checked against MyFitnessPal's own pages on 27 November 2026.
 - The developer's letter on the home page.

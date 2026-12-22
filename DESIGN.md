@@ -228,7 +228,7 @@ The check-in card: Label White, 10px radius, 24px padding, Card shadow. A header
 Three labels in a row joined by Deep Teal arrows, with a dashed Deep Teal return path under them labelled "Once a week, the loop runs again". "You approve" is outlined in Deep Teal. It is the site's one motion: steps rise in order (560ms, 420ms apart), arrows draw (360ms), the return path draws back (760ms). Plays once; fully drawn with reduced motion or no scripts.
 
 ### Phone screen
-Real app screenshots, 640x1327 WebP, in a 28px-radius frame with the Lift shadow on a Night Band backing. Each is a named slot (`data-shot`) replaceable by one file; `?slots` in the URL labels them.
+Real app screenshots, 660x1434 WebP (food-photo and energy-balance are older 640x1327 crops), in a 28px-radius frame with the Lift shadow on a Night Band backing. Each is a named slot (`data-shot`) replaceable by one file; `?slots` in the URL labels them.
 
 ### Tray and hero panel
 The phone sits on a surface: the hero uses a solid Rekko Teal panel; the logging section a softer teal tray with an inner highlight.
